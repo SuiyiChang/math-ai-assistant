@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+
+# Environment
+.env
+.venv/
+conda/
+
+# Data
+data/raw/
+data/processed/
+
+# Model
+models/
+checkpoints/
+
+# Logs
+logs/
+
+# IDE
+.vscode/
+.idea/
+
+# Notebook
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
