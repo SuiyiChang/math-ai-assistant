@@ -1,7 +1,7 @@
 import json
 from dataclasses import asdict
 from parser.pdf_parser import PDFParser
-
+from chunker.text_chunker import TextChunker
 
 def main():
 
@@ -26,6 +26,14 @@ def main():
             ensure_ascii=False,
             indent=2
         )
+
+    chunker = TextChunker()
+
+    chunks = chunker.chunk(pages)
+
+    print(len(chunks))
+
+    print(chunks[0])
 
 
 if __name__ == "__main__":
