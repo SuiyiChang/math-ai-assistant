@@ -1,5 +1,5 @@
 import json
-
+from dataclasses import asdict
 from parser.pdf_parser import PDFParser
 
 
@@ -21,7 +21,7 @@ def main():
     ) as f:
 
         json.dump(
-            pages,
+            [asdict(page) for page in pages],
             f,
             ensure_ascii=False,
             indent=2

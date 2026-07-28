@@ -1,6 +1,6 @@
 import fitz
 from pathlib import Path
-
+from schemas.document import DocumentPage
 
 class PDFParser:
     def __init__(self, pdf_path):
@@ -18,10 +18,11 @@ class PDFParser:
                 continue
             
             pages.append(
-                {
-                    "page": page_number + 1,
-                    "text": text
-                }
-            )
+                DocumentPage(
+                    book="Amann Analysis I",
+                    page=page_number+1,
+                    text=text
+                    )
+                )
 
         return pages
