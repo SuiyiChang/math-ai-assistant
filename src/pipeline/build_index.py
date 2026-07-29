@@ -1,5 +1,6 @@
-from embedding.embedder import Embedder
 from vectorstore.faiss_store import FaissStore
+from vectorstore.metadata import save_metadata
+from embedding.embedder import Embedder
 
 
 def build_index(
@@ -7,14 +8,18 @@ def build_index(
     model_path
 ):
 
-    embedder = Embedder(model_path)
+    embedder = Embedder(
+        model_path
+    )
 
     texts = [
         chunk.text
         for chunk in chunks
     ]
 
-    vectors = embedder.encode(texts)
+    vectors = embedder.encode(
+        texts
+    )
 
 
     store = FaissStore(
@@ -23,6 +28,12 @@ def build_index(
 
     store.add(
         vectors
+    )
+
+
+    save_metadata(
+        chunks,
+        "data/processed/metadata.json"
     )
 
 
