@@ -1,7 +1,8 @@
 from embedding.embedder import Embedder
+from vectorstore.faiss_store import FaissStore
 
 
-def build_embeddings(
+def build_index(
     chunks,
     model_path
 ):
@@ -13,8 +14,16 @@ def build_embeddings(
         for chunk in chunks
     ]
 
-    vectors = embedder.encode(
-        texts
+    vectors = embedder.encode(texts)
+
+
+    store = FaissStore(
+        vectors.shape[1]
     )
 
-    return vectors
+    store.add(
+        vectors
+    )
+
+
+    return store

@@ -1,5 +1,5 @@
 from pipeline.ingest import ingest
-from pipeline.build_index import build_embeddings
+from pipeline.build_index import build_index
 
 
 def main():
@@ -8,19 +8,15 @@ def main():
         "data/raw/test.pdf"
     )
 
-    print(
-        f"Chunks: {len(chunks)}"
-    )
 
-
-    vectors = build_embeddings(
+    store = build_index(
         chunks,
         "models/bge-small-en-v1.5"
     )
 
 
     print(
-        vectors.shape
+        store.index.ntotal
     )
 
 
