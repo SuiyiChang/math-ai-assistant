@@ -1,3 +1,4 @@
+""" 
 import json
 from dataclasses import asdict
 from parser.pdf_parser import PDFParser
@@ -38,3 +39,22 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+"""
+
+from embedding.embedder import Embedder
+
+model_path = "models/bge-small-en-v1.5"
+
+embedder = Embedder(model_path)
+
+texts = [
+    "A metric space is a set with a distance function.",
+    "A Banach space is a complete normed vector space."
+]
+
+
+vectors = embedder.encode(texts)
+
+
+print(vectors.shape)

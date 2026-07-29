@@ -1,3 +1,5 @@
 pymupdf
 pyyaml
 tqdm
+sentence-transformers
+numpy
