@@ -2,18 +2,22 @@ import json
 import numpy as np
 
 from embedding.embedder import Embedder
-
+from vectorstore.faiss_store import FaissStore
 
 class Retriever:
 
     def __init__(
         self,
-        store,
+        store_path,
         metadata_path,
         model_path
     ):
 
-        self.store = store
+        self.store = FaissStore()
+
+        self.store.load(
+            store_path
+        )
 
         self.embedder = Embedder(
             model_path

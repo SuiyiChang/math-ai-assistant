@@ -31,10 +31,16 @@ def build_index(
     )
 
 
-    save_metadata(
-        chunks,
-        "data/processed/metadata.json"
+    store.save(
+        "data/processed/vectorstore/index.faiss"
     )
 
+    print(
+        f"Index size: {store.index.ntotal}"
+    )
+        
 
-    return store
+    save_metadata(
+        chunks,
+        "data/processed/vectorstore/metadata.json"
+    )

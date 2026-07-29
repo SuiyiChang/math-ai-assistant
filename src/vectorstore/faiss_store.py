@@ -4,11 +4,14 @@ import numpy as np
 
 class FaissStore:
 
-    def __init__(self, dimension):
+    def __init__(self, dimension=None):
 
-        self.index = faiss.IndexFlatIP(
-            dimension
-        )
+        if dimension is not None:
+            self.index = faiss.IndexFlatIP(
+                dimension
+            )
+        else:
+            self.index = None
 
 
     def add(self, vectors):
@@ -38,3 +41,17 @@ class FaissStore:
         )
 
         return scores, indices
+
+    def save(self, path):
+
+        faiss.write_index(
+            self.index,
+            path
+        )
+
+
+    def load(self, path):
+
+        self.index = faiss.read_index(
+            path
+        )
