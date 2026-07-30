@@ -1,41 +1,27 @@
 from retrieval.retriever import Retriever
+from utils.config import load_config
 
 
 def main():
 
+    config = load_config()
+
+
     retriever = Retriever(
-        store_path=(
-            "data/processed/vectorstore/index.faiss"
-        ),
-        metadata_path=(
-            "data/processed/vectorstore/metadata.json"
-        ),
-        model_path=(
-            "models/bge-small-en-v1.5"
-        )
-    )
-
-
-    query = (
-        "How does Amann define the quantifier ∀?"
+        config
     )
 
 
     results = retriever.search(
-        query,
-        k=3
+        "How does Amann define the quantifier ∀?",
     )
 
 
-    for result in results:
+    for r in results:
 
+        print(r["score"])
         print(
-            "\nScore:",
-            result["score"]
-        )
-
-        print(
-            result["metadata"]["text"][:500]
+            r["metadata"]["text"][:500]
         )
 
 

@@ -5,8 +5,12 @@ from embedding.embedder import Embedder
 
 def build_index(
     chunks,
-    model_path
+    config: dict
 ):
+    
+    model_path=config["models"]["embedding"]
+    index_path=config["paths"]["index"]
+    metadata_path=config["paths"]["metadata"]
 
     embedder = Embedder(
         model_path
@@ -32,7 +36,7 @@ def build_index(
 
 
     store.save(
-        "data/processed/vectorstore/index.faiss"
+        index_path
     )
 
     print(
@@ -42,5 +46,5 @@ def build_index(
 
     save_metadata(
         chunks,
-        "data/processed/vectorstore/metadata.json"
+        metadata_path
     )

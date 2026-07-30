@@ -1,6 +1,5 @@
 import json
 import numpy as np
-
 from embedding.embedder import Embedder
 from vectorstore.faiss_store import FaissStore
 
@@ -8,23 +7,23 @@ class Retriever:
 
     def __init__(
         self,
-        store_path,
-        metadata_path,
-        model_path
+        config: dict
     ):
 
+        self.config = config
+        
         self.store = FaissStore()
 
         self.store.load(
-            store_path
+            config["paths"]["index"]
         )
 
         self.embedder = Embedder(
-            model_path
+            config["models"]["embedding"]
         )
 
         with open(
-            metadata_path,
+            config["paths"]["metadata"],
             "r",
             encoding="utf-8"
         ) as f:
@@ -35,7 +34,7 @@ class Retriever:
     def search(
         self,
         query,
-        k=3
+        k=None
     ):
 
         query_vector = self.embedder.encode(
@@ -45,7 +44,7 @@ class Retriever:
 
         scores, indices = self.store.search(
             query_vector,
-            k
+            k if k is not None else self.config["retrieval"]["top_k"]
         )
 
 

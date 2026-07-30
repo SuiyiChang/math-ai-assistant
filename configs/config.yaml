@@ -1,0 +1,14 @@
+paths:
+  pdf: data/raw/test.pdf
+
+  index: data/processed/vectorstore/index.faiss
+
+  metadata: data/processed/vectorstore/metadata.json
+
+
+models:
+  embedding: models/bge-small-en-v1.5
+
+
+retrieval:
+  top_k: 3

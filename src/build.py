@@ -1,11 +1,13 @@
 from pipeline.ingest import ingest
 from pipeline.build_index import build_index
-
+from utils.config import load_config
 
 def main():
+     
+    config = load_config()
 
     chunks = ingest(
-        "data/raw/test.pdf"
+        config
     )
 
     print(
@@ -14,7 +16,7 @@ def main():
 
     build_index(
         chunks,
-        "models/bge-small-en-v1.5"
+        config
     )
 
     print(
