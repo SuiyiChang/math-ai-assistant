@@ -11,6 +11,8 @@ document:
 models:
   embedding: models/bge-small-en-v1.5
 
+chunk:
+  max_chars: 500
 
 retrieval:
   top_k: 3

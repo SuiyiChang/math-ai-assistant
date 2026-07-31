@@ -10,7 +10,7 @@ def main():
 
     parser = PDFParser(config["paths"]["pdf"], config["document"]["book"])
 
-    chunks = ingest(parser)
+    chunks = ingest(parser, config)
 
     print(f"Chunks: {len(chunks)}")
 
