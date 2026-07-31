@@ -8,7 +8,7 @@ def main():
 
     config = load_config()
 
-    parser = PDFParser(config["paths"]["pdf"])
+    parser = PDFParser(config["paths"]["pdf"], config["document"]["book"])
 
     chunks = ingest(parser)
 

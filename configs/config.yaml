@@ -1,9 +1,11 @@
 paths:
   pdf: data/raw/test.pdf
-
   index: data/processed/vectorstore/index.faiss
-
   metadata: data/processed/vectorstore/metadata.json
+
+
+document:
+  book: Amann Analysis I
 
 
 models:
