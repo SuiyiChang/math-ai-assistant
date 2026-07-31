@@ -1,0 +1,26 @@
+[
+    {
+        "query": "What symbol is used for the quantifier there exists?",
+        "expected_keywords": [
+            "We write ∃",
+            "there exists"
+        ]
+    },
+    {
+        "query": "What is the purpose of Chapter I Foundations?",
+        "expected_keywords": [
+            "numbers",
+            "natural numbers",
+            "integers",
+            "real numbers"
+        ]
+    },
+    {
+        "query": "How are negations of quantified statements expressed?",
+        "expected_keywords": [
+            "¬",
+            "∀",
+            "∃"
+        ]
+    }
+]

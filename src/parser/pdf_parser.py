@@ -1,8 +1,9 @@
 import fitz
 from pathlib import Path
 from schemas.document import DocumentPage
+from parser.base import BaseParser
 
-class PDFParser:
+class PDFParser(BaseParser):
     def __init__(self, pdf_path):
         self.pdf_path = Path(pdf_path)
 

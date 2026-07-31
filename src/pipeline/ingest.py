@@ -2,12 +2,8 @@ from parser.pdf_parser import PDFParser
 from chunker.text_chunker import TextChunker
 
 
-def ingest(config: dict):
-
-    pdf_path = config["paths"]["pdf"]
+def ingest(parser):
     
-    parser = PDFParser(pdf_path)
-
     pages = parser.parse()
 
     chunker = TextChunker()
