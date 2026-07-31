@@ -19,7 +19,8 @@ checkpoints/
 logs/
 
 # IDE
-.vscode/
+.vscode/*
+!.vscode/settings.json
 .idea/
 
 # Notebook
