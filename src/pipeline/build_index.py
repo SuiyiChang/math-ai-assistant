@@ -1,50 +1,26 @@
+from embedding.embedder import Embedder
 from vectorstore.faiss_store import FaissStore
 from vectorstore.metadata import save_metadata
-from embedding.embedder import Embedder
 
 
-def build_index(
-    chunks,
-    config: dict
-):
-    
-    model_path=config["models"]["embedding"]
-    index_path=config["paths"]["index"]
-    metadata_path=config["paths"]["metadata"]
+def build_index(chunks, config: dict):
 
-    embedder = Embedder(
-        model_path
-    )
+    model_path = config["models"]["embedding"]
+    index_path = config["paths"]["index"]
+    metadata_path = config["paths"]["metadata"]
 
-    texts = [
-        chunk.text
-        for chunk in chunks
-    ]
+    embedder = Embedder(model_path)
 
-    vectors = embedder.encode(
-        texts
-    )
+    texts = [chunk.text for chunk in chunks]
 
+    vectors = embedder.encode(texts)
 
-    store = FaissStore(
-        vectors.shape[1]
-    )
+    store = FaissStore(vectors.shape[1])
 
-    store.add(
-        vectors
-    )
+    store.add(vectors)
 
+    store.save(index_path)
 
-    store.save(
-        index_path
-    )
+    print(f"Index size: {store.index.ntotal}")
 
-    print(
-        f"Index size: {store.index.ntotal}"
-    )
-        
-
-    save_metadata(
-        chunks,
-        metadata_path
-    )
+    save_metadata(chunks, metadata_path)

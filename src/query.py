@@ -6,23 +6,15 @@ def main():
 
     config = load_config()
 
+    retriever = Retriever(config)
 
-    retriever = Retriever(
-        config
-    )
+    query = "How does Amann define the quantifier ∀?"
 
-
-    results = retriever.search(
-        "How does Amann define the quantifier ∀?",
-    )
-
+    results = retriever.search(query)
 
     for r in results:
-
         print(r["score"])
-        print(
-            r["metadata"]["text"][:500]
-        )
+        print(r["metadata"]["text"][:500])
 
 
 if __name__ == "__main__":
