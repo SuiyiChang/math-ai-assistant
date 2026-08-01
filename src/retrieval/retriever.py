@@ -18,7 +18,7 @@ class Retriever:
         with open(config["paths"]["metadata"], "r", encoding="utf-8") as f:
             self.metadata = json.load(f)
 
-    def search(self, query, k=None):
+    def search(self, query, k=None) -> list[dict]:
 
         query_vector = self.embedder.encode([query])
 

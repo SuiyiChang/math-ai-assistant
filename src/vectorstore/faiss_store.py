@@ -1,57 +1,39 @@
+from pathlib import Path
+
 import faiss
 import numpy as np
 
 
 class FaissStore:
-
     def __init__(self, dimension=None):
 
         if dimension is not None:
-            self.index = faiss.IndexFlatIP(
-                dimension
-            )
+            self.index = faiss.IndexFlatIP(dimension)
         else:
             self.index = None
 
-
     def add(self, vectors):
 
-        vectors = np.asarray(
-            vectors
-        ).astype("float32")
+        vectors = np.asarray(vectors).astype("float32")
 
-        self.index.add(
-            vectors
-        )
+        self.index.add(vectors)
 
+    def search(self, query_vector, k=3):
 
-    def search(
-        self,
-        query_vector,
-        k=3
-    ):
+        query_vector = np.asarray(query_vector).astype("float32")
 
-        query_vector = np.asarray(
-            query_vector
-        ).astype("float32")
-
-        scores, indices = self.index.search(
-            query_vector,
-            k
-        )
+        scores, indices = self.index.search(query_vector, k)
 
         return scores, indices
 
-    def save(self, path):
+    def save(self, path: str):
 
-        faiss.write_index(
-            self.index,
-            path
-        )
+        path = Path(path)
 
+        path.parent.mkdir(parents=True, exist_ok=True)
+
+        faiss.write_index(self.index, str(path))
 
     def load(self, path):
 
-        self.index = faiss.read_index(
-            path
-        )
+        self.index = faiss.read_index(path)

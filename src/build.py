@@ -12,8 +12,6 @@ def main():
 
     chunks = ingest(parser, config)
 
-    print(f"Chunks: {len(chunks)}")
-
     build_index(chunks, config)
 
     print("Index built successfully.")
