@@ -6,7 +6,9 @@ paths:
 
 document:
   book: Amann Analysis I
-
+  
+parser:
+  type: pdf
 
 models:
   embedding: models/bge-small-en-v1.5

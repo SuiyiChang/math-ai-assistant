@@ -1,4 +1,4 @@
-from parser.pdf_parser import PDFParser
+from parser.factory import create_parser
 from pipeline.build_index import build_index
 from pipeline.ingest import ingest
 from utils.config import load_config
@@ -8,7 +8,7 @@ def main():
 
     config = load_config()
 
-    parser = PDFParser(config["paths"]["pdf"], config["document"]["book"])
+    parser = create_parser(config)
 
     chunks = ingest(parser, config)
 
